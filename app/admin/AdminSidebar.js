@@ -87,6 +87,12 @@ export default function AdminSidebar({ username }) {
       <div className="ash-user">
         <span className="ash-user-label">Signed in as</span>
         <strong>{username}</strong>
+
+        <form action="/api/admin/logout" method="POST">
+          <button type="submit" className="ash-logout">
+            Log out
+          </button>
+        </form>
       </div>
     </aside>
   );

@@ -94,6 +94,24 @@
   color: #6b7280;
 }
 
+.ash-logout {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.ash-logout:hover {
+  background: #fef2f2;
+}
+
 .ash-main {
   flex: 1;
   min-width: 0;

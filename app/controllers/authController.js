@@ -118,7 +118,7 @@ export async function loginController(request) {
     const body = await readJsonBody(request);
 
     // Sirf identifier aur password pass hote hain
-    const { user, isAdmin, token } = await loginUser({
+    const { user, token } = await loginUser({
       identifier: body.identifier,
       password: body.password,
     });
@@ -128,8 +128,6 @@ export async function loginController(request) {
         success: true,
         message: "Login successful.",
         user,
-        // Server-side computed (DB role + ADMIN_EMAIL). Sirf redirect UX ke liye.
-        isAdmin,
       },
       {
         status: 200,

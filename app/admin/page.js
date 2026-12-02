@@ -1,5 +1,12 @@
 import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/app/lib/auth/auth";
 
-export default function AdminIndex() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminIndex() {
+  const user = await getCurrentUser();
+
+  if (!user || !user.isAdmin) redirect("/admin/login");
+
   redirect("/admin/selleronboardingverification");
 }

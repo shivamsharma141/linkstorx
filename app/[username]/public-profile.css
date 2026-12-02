@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap");
+/* Font: layout.js me next/font se Geist ek hi baar load hota hai (--font-geist-sans).
+   Koi @import nahi. */
 
 html,
 body {
@@ -28,12 +29,15 @@ body {
 
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: 18px 16px 60px;
   box-sizing: border-box;
   overflow-x: hidden;
 
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-geist-sans), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 
   background: var(--pub-page-bg-css, var(--pub-page-bg));
   color: var(--pub-ink);
@@ -43,6 +47,10 @@ body {
 .pub-page *::before,
 .pub-page *::after {
   box-sizing: border-box;
+}
+
+.pub-page img {
+  max-width: 100%;
 }
 
 .pub-wrap {
@@ -94,22 +102,6 @@ body {
   );
 }
 
-.pub-signature {
-  position: absolute;
-  left: 6%;
-  top: 44%;
-  width: 28%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.pub-signature img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-}
-
 .pub-cover-actions {
   position: absolute;
   top: 16px;
@@ -131,7 +123,7 @@ body {
   background: rgba(20, 20, 26, 0.5);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .pub-round-btn:hover {
@@ -195,7 +187,7 @@ body {
   position: relative;
   z-index: 2;
   margin: -36px 14px 0;
-  padding: 22px 20px 22px;
+  padding: 22px 20px;
   background: var(--pub-card-solid);
   border: 1px solid var(--pub-line);
   border-radius: 26px;
@@ -215,8 +207,9 @@ body {
 .pub-name {
   margin: 0;
   display: inline-flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  gap: 0.28em;
   min-width: 0;
   font-size: clamp(25px, 7.4vw, 34px);
   font-weight: 800;
@@ -226,18 +219,12 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* verified badge: naam ke bilkul side me, beech me aligned */
-.pub-name {
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 0.28em;
-}
-
 .pub-name > span {
   min-width: 0;
   line-height: 1.1;
 }
 
+/* verified badge: naam ke bilkul side me, beech me aligned */
 .pub-verified {
   flex: 0 0 auto;
   display: block;
@@ -246,28 +233,7 @@ body {
   min-width: 20px;
   min-height: 20px;
   position: relative;
-  top: 0.04em; /* lowercase text ke visual center se match */
-}
-
-.pub-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--pub-accent) 12%, var(--pub-card-solid));
-  color: var(--pub-ink);
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.pub-pill i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--pub-accent);
+  top: 0.04em;
 }
 
 .pub-tagline {
@@ -326,12 +292,11 @@ body {
   border: 1px solid var(--pub-surface-border);
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .pub-social:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.15);
 }
 
 /* =========================================================
@@ -358,13 +323,12 @@ body {
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 12px 24px color-mix(in srgb, var(--pub-accent) 34%, transparent);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .pub-cta:hover {
   transform: translateY(-2px);
   filter: brightness(0.96);
-  box-shadow: 0 16px 30px color-mix(in srgb, var(--pub-accent) 42%, transparent);
 }
 
 .pub-cta:active {
@@ -505,6 +469,8 @@ body {
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
   transition: transform 0.15s ease, border-color 0.15s ease;
@@ -548,13 +514,12 @@ body {
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .pub-offer:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--pub-accent) 40%, var(--pub-surface-border));
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.13);
 }
 
 .pub-offer:focus-visible {
@@ -569,7 +534,6 @@ body {
 .pub-offer-static:hover {
   transform: none;
   border-color: var(--pub-surface-border);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
 }
 
 .pub-offer-media {
@@ -577,7 +541,6 @@ body {
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: 0;
   background: color-mix(in srgb, var(--pub-accent) 10%, var(--pub-card-solid));
 }
 
@@ -649,7 +612,7 @@ body {
   font-size: 13px;
   font-weight: 700;
   text-align: center;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .pub-offer:hover .pub-offer-btn {
@@ -686,12 +649,11 @@ body {
   border: 1px solid color-mix(in srgb, var(--lk, #94a3b8) 22%, var(--pub-surface-border));
   color: var(--pub-ink);
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .pub-link:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px color-mix(in srgb, var(--lk, #94a3b8) 22%, transparent);
 }
 
 .pub-link-badge {
@@ -828,7 +790,7 @@ body {
   font-family: inherit;
   font-size: 15px;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .pub-inq-input::placeholder {
@@ -896,7 +858,6 @@ body {
 
 .pub-inq .pub-inq-submit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px color-mix(in srgb, var(--pub-accent) 36%, transparent);
 }
 
 .pub-inq .pub-inq-submit .pub-cta-arrow {
@@ -981,109 +942,462 @@ body {
 
 /* =========================================================
    SHOP TAB
+   Grid yahan hai, card ka design neeche PRODUCT CARD section me.
 ========================================================= */
 
 .pub-shop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
   gap: 16px;
 }
 
-.pub-shop-item {
+/* wrapper layout me bhaag nahi leta */
+.pub-shop-cell {
+  display: contents;
+}
+
+/* off-screen cards ko browser skip karta hai => fast scroll */
+.pub-shop-grid .ls-product-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
+}
+
+/* mobile: 2 chhote cards side by side */
+@media (max-width: 640px) {
+  .pub-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* =========================================================
+   PRODUCT CARD (store page wala hi card)
+========================================================= */
+
+.ls-product-card {
+  --dark: #0b0d14;
+  --soft-text: #9096a3;
+  --line: #e8ebf1;
+  --btn-bg: var(--pub-btn-bg, var(--pub-accent, #0066ff));
+  --btn-ink: var(--pub-on-accent, #fff);
+  --tint: color-mix(in srgb, var(--pub-accent, #0066ff) 11%, #fff);
+
+  position: relative;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  background: var(--pub-surface);
-  border: 1px solid var(--pub-surface-border);
-  border-radius: 18px;
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--pub-ink);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.pub-shop-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 9px 20px rgba(15, 23, 42, 0.1);
-}
-
-.pub-shop-item-media {
-  width: 100%;
-  aspect-ratio: 1;
   padding: 8px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 30px -20px rgba(15, 23, 42, 0.3);
+  color: var(--dark);
+  font-family: var(--font-geist-sans), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
-.pub-shop-item-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.ls-product-card-media {
+  position: relative;
   display: block;
-  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #eef0f4;
 }
 
-.pub-shop-item-placeholder {
+.ls-product-card-media img {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
-  background: rgba(127, 127, 127, 0.14);
+  display: block;
+  object-fit: cover;
 }
 
-.pub-shop-item-body {
-  padding: 8px 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  flex: 1 1 auto;
-}
-
-.pub-shop-item-name {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.pub-shop-item-desc {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--pub-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.pub-shop-item-footer {
-  margin-top: auto;
-  padding-top: 8px;
+.ls-product-card-placeholder {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
+  background: #f1f2f5;
+  color: #a0a8b5;
 }
 
-.pub-shop-item-price {
-  font-size: 16px;
+.ls-product-card-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.24), transparent);
+}
+
+.ls-product-card-tags {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.ls-tag {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 22, 30, 0.55);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ls-tag-off {
+  background: linear-gradient(135deg, #ef4444, #f97316);
   font-weight: 700;
-  color: var(--pub-ink);
-  white-space: nowrap;
 }
 
-.pub-shop-buy-btn {
-  flex: 0 0 auto;
+.ls-product-card-wishlist {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.ls-product-card-wishlist.ls-wishlist-active {
+  color: #ef4444;
+}
+
+.ls-product-card-oos {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 26, 0.5);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ls-product-card-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  pointer-events: none;
+}
+
+.ls-product-card-arrows button {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--dark);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .ls-product-card-arrows {
+    display: flex;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .ls-product-card-media:hover .ls-product-card-arrows {
+    opacity: 1;
+  }
+}
+
+.ls-product-card-dots {
+  position: absolute;
+  bottom: 11px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.ls-product-card-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ls-product-card-dots span.ls-dot-active {
+  background: #fff;
+}
+
+.ls-product-card-draft {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  z-index: 3;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: var(--pub-btn-bg);
-  color: var(--pub-on-accent);
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- body ---------- */
+
+.ls-product-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 4px 2px;
+}
+
+.ls-product-card-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--dark);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.ls-product-card-subtitle {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--soft-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ls-product-card-desc {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--soft-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.ls-product-card-sizes {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ls-size-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f3f7;
+  color: #4b5262;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- price ---------- */
+
+.ls-product-card-price {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ls-price-now {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ls-price-was {
+  color: #9aa0ad;
   font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.ls-price-off {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e6f6ee;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ls-price-save {
+  flex-basis: 100%;
+  margin: 0;
+  padding-left: 3px;
+  color: #15803d;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ---------- actions (theme color) ---------- */
+
+.ls-product-card-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.ls-card-btn {
+  min-width: 0;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ls-card-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ls-card-btn-cart {
+  flex: 0 0 auto;
+  padding: 0 11px;
+  background: #fff;
+  border: 1px solid #dfe2e8;
+  color: var(--dark);
+}
+
+.ls-card-btn-cart svg {
+  color: var(--dark);
+}
+
+.ls-card-btn-buy {
+  flex: 1;
+  justify-content: space-between;
+  padding: 0 5px 0 12px;
+  border: none;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+
+.ls-btn-arrow {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pub-accent, #0066ff);
+}
+
+/* mobile: cart button icon-only */
+@media (max-width: 640px) {
+  .ls-product-card {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .ls-product-card-media {
+    border-radius: 16px;
+  }
+
+  .ls-product-card-body {
+    gap: 5px;
+    padding: 10px 3px 2px;
+  }
+
+  .ls-product-card-name {
+    font-size: 14px;
+  }
+
+  .ls-product-card-subtitle {
+    font-size: 12px;
+  }
+
+  .ls-product-card-desc {
+    font-size: 11px;
+  }
+
+  .ls-price-now {
+    padding: 6px 11px;
+    font-size: 15px;
+  }
+
+  .ls-price-was {
+    font-size: 11.5px;
+  }
+
+  .ls-card-btn {
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .ls-card-btn-cart {
+    width: 38px;
+    padding: 0;
+  }
+
+  .ls-cart-label {
+    display: none;
+  }
+
+  .ls-card-btn-buy {
+    padding: 0 4px 0 12px;
+  }
+
+  .ls-tag {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
 }
 
 /* =========================================================
@@ -1142,7 +1456,7 @@ body {
 
   .pub-card {
     margin: -48px 20px 0;
-    padding: 26px 26px 26px;
+    padding: 26px;
   }
 }
 
@@ -1153,7 +1467,7 @@ body {
 
   .pub-card {
     margin: -30px 10px 0;
-    padding: 18px 16px 18px;
+    padding: 18px 16px;
     border-radius: 24px;
   }
 
@@ -1235,14 +1549,6 @@ body {
     font-size: 13px;
   }
 
-  .pub-shop-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pub-shop-item-media {
-    aspect-ratio: 4 / 3;
-  }
-
   /* offers */
   .pub-offers {
     gap: 10px;
@@ -1266,7 +1572,7 @@ body {
 
   .pub-offer-btn {
     margin: 8px 10px 10px;
-    padding: 8px 8px;
+    padding: 8px;
     font-size: 12.5px;
   }
 
@@ -1288,11 +1594,6 @@ body {
 @media (max-width: 360px) {
   .pub-nav-item svg {
     display: none;
-  }
-
-  .pub-pill {
-    font-size: 11.5px;
-    padding: 7px 11px;
   }
 }
 
@@ -1380,7 +1681,7 @@ body {
   }
 
   .pub-hero .pub-name {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--font-geist-sans), Inter, ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
     font-size: clamp(32px, 3.2vw, 42px);
     letter-spacing: -0.01em;
@@ -1489,7 +1790,7 @@ body {
     min-height: 130px;
   }
 
-  /* button poori width, ab khali jagah nahi bachegi */
+  /* button poori width */
   .pub-inq .pub-inq-submit {
     width: 100%;
     min-height: 54px;
@@ -1524,22 +1825,6 @@ body {
   .pub-link-sub {
     font-size: 13px;
   }
-}
-
-/* =========================================================
-   ACCESSIBILITY
-========================================================= */
-
-.pub-cta:focus-visible,
-.pub-social:focus-visible,
-.pub-link:focus-visible,
-.pub-contact-item:focus-visible,
-.pub-nav-item:focus-visible,
-.pub-round-btn:focus-visible,
-.pub-back-btn:focus-visible,
-.pub-viewall:focus-visible {
-  outline: 2px solid var(--pub-accent);
-  outline-offset: 3px;
 }
 
 /* =========================================================
@@ -1582,5 +1867,31 @@ body {
 
   .pub-offer-body:last-child {
     padding-bottom: 12px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.pub-cta:focus-visible,
+.pub-social:focus-visible,
+.pub-link:focus-visible,
+.pub-contact-item:focus-visible,
+.pub-nav-item:focus-visible,
+.pub-round-btn:focus-visible,
+.pub-back-btn:focus-visible,
+.pub-viewall:focus-visible {
+  outline: 2px solid var(--pub-accent);
+  outline-offset: 3px;
+}
+
+/* motion kam karna ho to sab animations band */
+@media (prefers-reduced-motion: reduce) {
+  .pub-page *,
+  .pub-page *::before,
+  .pub-page *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

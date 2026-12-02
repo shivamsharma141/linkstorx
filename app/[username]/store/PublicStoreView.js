@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -9,28 +9,51 @@ import CartIcon from "@/app/component/cart/CartIcon";
 import { addToCart } from "@/app/lib/cart/cartStorage";
 import { getTheme, buildThemeVars } from "@/app/lib/theme/profileThemes";
 
+/* =========================================================
+   HELPERS
+========================================================= */
+
 /* Pehla letter capital: "premium hoodie" -> "Premium hoodie" */
 function capFirst(value) {
   return String(value ?? "").replace(/^(\s*)(\S)/, (m, space, ch) => space + ch.toUpperCase());
 }
 
+/* Cloudinary image ko chhota + modern format (webp/avif) mein mangwata hai */
+function optimizeImg(url, width = 600) {
+  if (typeof url !== "string" || !url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url;
+  if (/\/upload\/[^/]*(f_auto|q_auto|w_\d)/.test(url)) return url;
+  return url.replace("/upload/", `/upload/f_auto,q_auto,c_limit,w_${width}/`);
+}
+
+/* Mount hone ke baad true. Browser extensions (virtual try-on etc.) server HTML mein
+   extra nodes inject karte hain, isliye media link ka content sirf mount ke baad render hota hai. */
+function useMounted() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted;
+}
+
 /* =========================================================
-   CURRENCY
+   CURRENCY (Intl formatter ek baar banta hai)
 ========================================================= */
 
-const CURRENCY_SYMBOL = { INR: "₹", USD: "$" };
+const CURRENCY_SYMBOL = { INR: "\u20B9", USD: "$" };
+const formatters = {};
 
 function money(value, currency) {
   const code = currency === "USD" ? "USD" : "INR";
   const amount = Number(value) || 0;
 
   try {
-    return new Intl.NumberFormat(code === "USD" ? "en-US" : "en-IN", {
-      style: "currency",
-      currency: code,
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2,
-    }).format(amount);
+    if (!formatters[code]) {
+      formatters[code] = new Intl.NumberFormat(code === "USD" ? "en-US" : "en-IN", {
+        style: "currency",
+        currency: code,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      });
+    }
+    return formatters[code].format(amount);
   } catch {
     return `${CURRENCY_SYMBOL[code]}${amount}`;
   }
@@ -42,13 +65,23 @@ function money(value, currency) {
 
 const PENDING_KEY = "ls_pending_action";
 const PENDING_TTL_MS = 10 * 60 * 1000;
+const AUTH_CACHE_MS = 60 * 1000;
+
+/* Login ho chuka hai to 1 minute tak dobara API call nahi hoti */
+let authCache = 0;
 
 async function isLoggedIn() {
+  if (authCache && Date.now() - authCache < AUTH_CACHE_MS) return true;
+
   try {
     const res = await fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" });
     if (!res.ok) return false;
     const data = await res.json();
-    return Boolean(data.authenticated);
+    if (data.authenticated) {
+      authCache = Date.now();
+      return true;
+    }
+    return false;
   } catch {
     return false;
   }
@@ -78,7 +111,7 @@ function consumePendingAction() {
 function buildCartItem(product, seller, accent) {
   return {
     productId: product.id,
-    size: "", // size wale products store card se cart mein nahi jaate (product page par size chunni padti hai)
+    size: "", // size wale products card se cart mein nahi jaate (product page par size chunni padti hai)
     sellerId: seller.username,
     publicUsername: seller.username,
     sellerName: seller.displayName || seller.username,
@@ -125,6 +158,7 @@ function Ico({ d, size = 16 }) {
     </svg>
   );
 }
+
 const ICO = {
   back: "M19 12H5|M12 19l-7-7 7-7",
   share: "M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7|M16 6l-4-4-4 4|M12 2v13",
@@ -133,35 +167,36 @@ const ICO = {
   heart: "M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z",
   left: "M15 18l-6-6 6-6",
   right: "M9 18l6-6-6-6",
-  filter: "M4 6h16|M7 12h10|M10 18h4",
-  bag: "M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z|M3 6h18|M16 10a4 4 0 01-8 0",
-  tag: "M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L2 12V2h10l8.6 8.6a2 2 0 010 2.8z|M7 7h.01",
+  arrowUpRight: "M7 17L17 7|M8 7h9v9",
+  image: "M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z|M8.5 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3z|M21 15l-5-5L5 21",
   close: "M18 6L6 18|M6 6l12 12",
 };
 
 /* =========================================================
-   PRODUCT CARD
+   PRODUCT CARD (profile page wala hi design + same cart logic)
 ========================================================= */
 
 const CARD_SIZES_SHOWN = 5;
 
-function ProductCard({ product, seller, accent, preview = false }) {
+const ProductCard = memo(function ProductCard({ product, seller, accent, preview = false, priority = false }) {
   const router = useRouter();
+  const mounted = useMounted();
 
   const {
     id,
     name,
     description,
+    shortDescription,
     images = [],
     price,
     compareAtPrice: mrp,
     currency = "INR",
     inStock = true,
     isDraft = false,
+    featured = false,
   } = product;
 
   const productHref = `/${seller.username}/store/${product.slug || id}`;
-
   const sizes = Array.isArray(product.sizes) ? product.sizes : [];
   const hasSizes = Boolean(product.hasSizes && sizes.length > 0);
   const inStockSizes = sizes.filter((s) => s.inStock !== false).map((s) => s.label);
@@ -173,7 +208,9 @@ function ProductCard({ product, seller, accent, preview = false }) {
   const [justAdded, setJustAdded] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  const discount = mrp && mrp > price ? Math.round(((mrp - price) / mrp) * 100) : null;
+  const hasDiscount = Boolean(mrp && mrp > price);
+  const discount = hasDiscount ? Math.round(((mrp - price) / mrp) * 100) : null;
+  const saved = hasDiscount ? mrp - price : 0;
 
   // Image delete hone par index bahar na nikle
   const safeIndex = images.length > 0 ? Math.min(imgIndex, images.length - 1) : 0;
@@ -186,7 +223,14 @@ function ProductCard({ product, seller, accent, preview = false }) {
   }
 
   async function handleShopAction(type) {
-    if (preview || !inStock || busy || hasSizes) return;
+    if (preview || !inStock || busy) return;
+
+    // Size wale product: size product page par chunna hai, wahin bhej do
+    if (hasSizes) {
+      router.push(productHref);
+      return;
+    }
+
     setBusy(true);
 
     try {
@@ -212,125 +256,127 @@ function ProductCard({ product, seller, accent, preview = false }) {
 
   return (
     <div className="ls-product-card">
-      <Link href={productHref} className="ls-product-card-media">
-        {images.length > 0 ? (
-          <img src={images[safeIndex]} alt={name} loading="lazy" />
-        ) : (
-          <div className="ls-product-card-placeholder">
-            <Ico d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z|M8.5 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3z|M21 15l-5-5L5 21" size={34} />
-          </div>
-        )}
-
-        {discount && <span className="ls-product-card-badge">{discount}% OFF</span>}
-
-        {/* Sirf editor preview mein: ye product abhi draft hai */}
-        {preview && isDraft && <span className="ls-product-card-draft">Draft</span>}
-
-        {!inStock && <div className="ls-product-card-oos">Out of Stock</div>}
-
-        {images.length > 1 && (
+      {/* Media link ka content mount ke baad render hota hai: browser extensions (virtual try-on)
+          yahan apna div inject karte hain, jisse hydration mismatch aata tha. */}
+      <Link href={productHref} className="ls-product-card-media" suppressHydrationWarning>
+        {mounted && (
           <>
-            <div className="ls-product-card-arrows">
-              <button type="button" onClick={(e) => changeImage(-1, e)} aria-label="Previous image">
-                <Ico d={ICO.left} size={14} />
-              </button>
-              <button type="button" onClick={(e) => changeImage(1, e)} aria-label="Next image">
-                <Ico d={ICO.right} size={14} />
-              </button>
-            </div>
-            <div className="ls-product-card-dots">
-              {images.map((_, i) => (
-                <span key={i} className={i === safeIndex ? "ls-dot-active" : ""} />
-              ))}
-            </div>
+            {images.length > 0 ? (
+              <img
+                src={optimizeImg(images[safeIndex])}
+                alt={name}
+                width={600}
+                height={600}
+                decoding="async"
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : "auto"}
+              />
+            ) : (
+              <div className="ls-product-card-placeholder">
+                <Ico d={ICO.image} size={30} />
+              </div>
+            )}
+
+            {/* top-left: Best Seller + discount */}
+            {(featured || discount) && (
+              <div className="ls-product-card-tags">
+                {featured && <span className="ls-tag">Best Seller</span>}
+                {discount && <span className="ls-tag ls-tag-off">{discount}% OFF</span>}
+              </div>
+            )}
+
+            {/* Sirf editor preview mein: ye product abhi draft hai */}
+            {preview && isDraft && <span className="ls-product-card-draft">Draft</span>}
+
+            {!inStock && <div className="ls-product-card-oos">Out of Stock</div>}
+
+            {images.length > 1 && (
+              <>
+                <div className="ls-product-card-arrows">
+                  <button type="button" onClick={(e) => changeImage(-1, e)} aria-label="Previous image">
+                    <Ico d={ICO.left} size={13} />
+                  </button>
+                  <button type="button" onClick={(e) => changeImage(1, e)} aria-label="Next image">
+                    <Ico d={ICO.right} size={13} />
+                  </button>
+                </div>
+                <div className="ls-product-card-dots">
+                  {images.map((_, i) => (
+                    <span key={i} className={i === safeIndex ? "ls-dot-active" : ""} />
+                  ))}
+                </div>
+              </>
+            )}
+
+            <button
+              type="button"
+              className={wishlisted ? "ls-product-card-wishlist ls-wishlist-active" : "ls-product-card-wishlist"}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setWishlisted((w) => !w);
+              }}
+              aria-label="Wishlist"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill={wishlisted ? "currentColor" : "none"}
+                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d={ICO.heart} />
+              </svg>
+            </button>
           </>
         )}
-
-        <button
-          type="button"
-          className={wishlisted ? "ls-product-card-wishlist ls-wishlist-active" : "ls-product-card-wishlist"}
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            setWishlisted((w) => !w);
-          }}
-          aria-label="Wishlist"
-        >
-          <svg viewBox="0 0 24 24" width="15" height="15" fill={wishlisted ? "currentColor" : "none"}
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d={ICO.heart} />
-          </svg>
-        </button>
       </Link>
 
       <div className="ls-product-card-body">
         <Link href={productHref} className="ls-product-card-name">{capFirst(name)}</Link>
 
-        {description && <p className="ls-product-card-desc">{capFirst(description)}</p>}
+        {shortDescription && <p className="ls-product-card-subtitle">{capFirst(shortDescription)}</p>}
 
-        <div className="ls-product-card-price">
-          <span className="ls-price-now">{money(price, currency)}</span>
-          {mrp && mrp > price && <span className="ls-price-was">{money(mrp, currency)}</span>}
-          {discount && <span className="ls-price-off">{discount}% off</span>}
-        </div>
+        {description && <p className="ls-product-card-desc">{capFirst(description)}</p>}
 
         {/* Available sizes (sirf size wale products mein) */}
         {hasSizes && shownSizes.length > 0 && (
-          <p
-            className="ls-product-card-sizes"
-            style={{ margin: "2px 0 0", fontSize: 12, opacity: 0.75 }}
-          >
-            Sizes: {shownSizes.join(", ")}
-            {moreSizes > 0 ? ` +${moreSizes} more` : ""}
+          <p className="ls-product-card-sizes">
+            {shownSizes.map((s) => (
+              <span key={s} className="ls-size-chip">{s}</span>
+            ))}
+            {moreSizes > 0 && <span className="ls-size-chip">+{moreSizes}</span>}
           </p>
         )}
 
+        {/* PRICE + DISCOUNT */}
+        <div className="ls-product-card-price">
+          <span className="ls-price-now">{money(price, currency)}</span>
+          {hasDiscount && <span className="ls-price-was">{money(mrp, currency)}</span>}
+          {discount && <span className="ls-price-off">{discount}% off</span>}
+          {hasDiscount && <p className="ls-price-save">You save {money(saved, currency)}</p>}
+        </div>
+
         <div className="ls-product-card-actions">
-          {hasSizes ? (
-            inStock ? (
-              /* Size chuni nahi to cart mein nahi jaa sakta: product page par bhejo */
-              <Link
-                href={productHref}
-                className="ls-btn ls-btn-primary ls-product-card-add"
-                style={{ flex: 1, textAlign: "center", textDecoration: "none" }}
-              >
-                Select Size
-              </Link>
-            ) : (
-              <button
-                type="button"
-                className="ls-btn ls-btn-primary ls-product-card-add"
-                style={{ flex: 1 }}
-                disabled
-              >
-                Out of Stock
-              </button>
-            )
-          ) : (
-            <>
-              <button
-                type="button"
-                className="ls-btn ls-btn-outline ls-product-card-add"
-                disabled={!inStock || busy}
-                onClick={() => handleShopAction("ADD_TO_CART")}
-              >
-                {justAdded ? <><Ico d={ICO.check} size={13} /> Added</> : <><Ico d={ICO.cart} size={13} /> Add to Cart</>}
-              </button>
-              <button
-                type="button"
-                className="ls-btn ls-btn-primary ls-product-card-add"
-                disabled={!inStock || busy}
-                onClick={() => handleShopAction("BUY_NOW")}
-              >
-                Buy Now
-              </button>
-            </>
-          )}
+          <button
+            type="button"
+            className="ls-card-btn ls-card-btn-cart"
+            disabled={!inStock || busy}
+            onClick={() => handleShopAction("ADD_TO_CART")}
+            aria-label="Add to Cart"
+          >
+            {justAdded ? <Ico d={ICO.check} size={14} /> : <Ico d={ICO.cart} size={14} />}
+            <span className="ls-cart-label">{justAdded ? "Added" : "Add to Cart"}</span>
+          </button>
+          <button
+            type="button"
+            className="ls-card-btn ls-card-btn-buy"
+            disabled={!inStock || busy}
+            onClick={() => handleShopAction("BUY_NOW")}
+          >
+            Buy Now
+            <span className="ls-btn-arrow"><Ico d={ICO.arrowUpRight} size={13} /></span>
+          </button>
         </div>
       </div>
     </div>
   );
-}
+});
 
 /* =========================================================
    MAIN STORE VIEW
@@ -466,8 +512,6 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const categoryCount = useMemo(() => new Set(products.map((p) => p.category)).size, [products]);
-
   const availableCategories = useMemo(() => {
     const set = new Set(products.map((p) => p.category));
     return PRODUCT_CATEGORIES.filter((c) => set.has(c.value));
@@ -475,8 +519,7 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
 
   /* ---------- SEARCH INDEX ----------
      Har product ka searchable text ek baar banta hai (products badalne par),
-     har keystroke par dobara nahi. Isse search fast rehti hai.
-     Sizes bhi searchable hain (jaise "blue hoodie xl"). */
+     har keystroke par dobara nahi. Sizes bhi searchable hain. */
   const searchIndex = useMemo(() => {
     const map = new Map();
 
@@ -647,18 +690,12 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
 
       {/* UNIVERSAL STORE HERO */}
       <section className="ls-store-hero">
-        <img
-          src="/store-hero-bg.png"
-          alt="Store banner"
-          className="ls-store-hero-image"
-        />
+        <img src="/store-hero-bg.png" alt="Store banner" className="ls-store-hero-image" />
 
         <div className="ls-store-hero-overlay" />
 
         <div className="ls-store-hero-content">
-          <p className="ls-store-hero-eyebrow">
-            Welcome to my store
-          </p>
+          <p className="ls-store-hero-eyebrow">Welcome to my store</p>
 
           <h2 className="ls-store-hero-title">
             Shop from <span>{sellerName}&apos;s</span> Store
@@ -735,9 +772,7 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
               <div className="ls-store-section-head">
                 <div>
                   <h2 className="ls-store-section-title">Featured Products</h2>
-                  <p className="ls-store-section-subtitle">
-                    Popular picks from this store.
-                  </p>
+                  <p className="ls-store-section-subtitle">Popular picks from this store.</p>
                 </div>
                 <div className="ls-carousel-nav">
                   <button type="button" className="ls-nav-btn" onClick={() => scrollCarousel(-1)} aria-label="Previous">
@@ -749,8 +784,15 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
                 </div>
               </div>
               <div className="ls-store-carousel" ref={carouselRef}>
-                {featured.map((p) => (
-                  <ProductCard key={p.id} product={p} seller={seller} accent={accent} preview={previewMode} />
+                {featured.map((p, i) => (
+                  <ProductCard
+                    key={p.id}
+                    product={p}
+                    seller={seller}
+                    accent={accent}
+                    preview={previewMode}
+                    priority={i < 2}
+                  />
                 ))}
               </div>
             </section>
@@ -760,9 +802,7 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
             <div className="ls-store-section-head">
               <div>
                 <h2 className="ls-store-section-title">All Products</h2>
-                <p className="ls-store-section-subtitle">
-                  Browse the complete collection.
-                </p>
+                <p className="ls-store-section-subtitle">Browse the complete collection.</p>
               </div>
               <div className="ls-store-section-tools">
                 <select className="ls-sort-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
@@ -774,8 +814,15 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
               </div>
             </div>
             <div className="ls-store-grid">
-              {filtered.map((p) => (
-                <ProductCard key={p.id} product={p} seller={seller} accent={accent} preview={previewMode} />
+              {filtered.map((p, i) => (
+                <ProductCard
+                  key={p.id}
+                  product={p}
+                  seller={seller}
+                  accent={accent}
+                  preview={previewMode}
+                  priority={i < 2 && featured.length === 0}
+                />
               ))}
             </div>
           </section>

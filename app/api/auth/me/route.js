@@ -9,7 +9,7 @@ export async function GET() {
   return NextResponse.json(
     {
       authenticated: Boolean(user),
-      isAdmin: user?.role === "admin",
+      isAdmin: Boolean(user?.isAdmin),
     },
     { headers: { "Cache-Control": "no-store" } }
   );

@@ -12,17 +12,19 @@ function normalizeEmail(value) {
 }
 
 /*
- * Single source of truth for the admin policy.
- * BOTH must be true: DB role is exactly "admin" AND email matches ADMIN_EMAIL.
- * If ADMIN_EMAIL is unset/empty, nobody is admin (fails closed).
+ * Admin policy (single source of truth).
+ * Roles nahi hain. Admin = wo ek email jo .env mein ADMIN_EMAIL me likhi hai.
+ * ADMIN_EMAIL khali / set nahi => koi admin nahi (fails closed).
  */
-export function isAdminAccount(user) {
-  if (!user) return false;
-
+export function isAdminEmail(email) {
   const adminEmail = normalizeEmail(process.env.ADMIN_EMAIL);
   if (!adminEmail) return false;
 
-  return user.role === "admin" && normalizeEmail(user.email) === adminEmail;
+  return normalizeEmail(email) === adminEmail;
+}
+
+export function isAdminAccount(user) {
+  return Boolean(user) && isAdminEmail(user.email);
 }
 
 export async function getCurrentUser() {
@@ -34,22 +36,15 @@ export async function getCurrentUser() {
   const decoded = verifyToken(token);
   if (!decoded || !decoded.userId) return null;
 
-  // Always re-read the account from the database; never trust JWT claims for role.
+  // Always re-read the account from the database; never trust JWT claims.
   const user = await findUserById(decoded.userId);
   if (!user) return null;
-
-  const isAdmin = isAdminAccount(user);
-
-  // An "admin" role without the allowlisted email is downgraded to "user",
-  // so any leftover `user.role === "admin"` checks elsewhere stay safe.
-  const role = user.role === "admin" && !isAdmin ? "user" : user.role || "user";
 
   return {
     id: user._id.toString(),
     username: user.username,
     email: user.email,
-    role,
-    isAdmin,
+    isAdmin: isAdminAccount(user),
   };
 }
 

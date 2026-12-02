@@ -207,12 +207,7 @@ export default function LoginPage() {
       setLoginStatus('success');
       setLoginMessage('Login successful. Redirecting...');
 
-      // Redirect sirf UX hai. Asli security server par hai:
-      // isAdmin server ne DB role + ADMIN_EMAIL se nikala hai,
-      // aur admin page khud requireAdmin() se protected hai.
-      // NOTE: '/admin' ko apne asli admin route se badal lena.
-      if (data.isAdmin === true) router.replace('/admin');
-      else goAfterAuth();
+      goAfterAuth();
     } catch {
       setLoginStatus('error');
       setLoginMessage('Something went wrong. Please try again.');

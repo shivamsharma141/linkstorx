@@ -40,6 +40,17 @@ const COPY = {
       "If you did not request a password reset, you can safely ignore this email.",
   },
 
+  admin: {
+    subjectSuffix: "is your LinkStorX admin login code",
+    label: "Admin Login",
+    heading: "Admin sign-in code",
+    intro:
+      "Use the code below to sign in to the LinkStorX admin panel.",
+    minutes: 5,
+    ignore:
+      "If you did not try to sign in as admin, do not share this code with anyone.",
+  },
+
   signup: {
     subjectSuffix: "is your LinkStorX verification code",
     label: "Email Verification",

@@ -421,7 +421,6 @@ export async function verifySignup(email, code) {
   }
 
   try {
-    // role yahan set nahi hota, default "user" hi milta hai
     await createUser({
       username: attemptDoc.username,
       email: attemptDoc.email,
@@ -486,12 +485,19 @@ export async function loginUser({
     );
   }
 
+  // Admin ka alag login hai (/admin/login). Password sahi hone ke baad hi bataate hain,
+  // taaki bina password ke koi ye na jaan sake ki ye admin ka email hai.
+  if (isAdminAccount(user)) {
+    throw createAppError(
+      "This is the admin account. Please use the admin login page.",
+      403
+    );
+  }
+
   const token = createToken(user);
 
   return {
     user: toSafeUser(user),
-    // DB role + ADMIN_EMAIL dono server par check hote hain
-    isAdmin: isAdminAccount(user),
     token,
   };
 }
