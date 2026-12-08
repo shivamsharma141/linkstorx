@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap');
 
 /* ---------------- page ---------------- */
 .sd-page {
-  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-poppins), system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: #14173b;
   padding: clamp(14px, 2.4vw, 28px);
   display: flex;

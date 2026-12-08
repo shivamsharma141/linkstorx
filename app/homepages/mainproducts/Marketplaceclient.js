@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -332,11 +333,11 @@ function ProductCard({ product, onAdd, onBuy }) {
         {images.length > 0 && !broken ? (
           <>
             {/* blurred copy fills empty space so the real image can show fully (no cropping) */}
-            {loaded && <img src={images[idx]} alt="" aria-hidden="true" className="mp-img-bg" />}
+            {loaded && <img src={optimizeImg(images[idx])} alt="" aria-hidden="true" className="mp-img-bg" />}
             <img
               ref={imgRef}
               key={images[idx]}
-              src={images[idx]}
+              src={optimizeImg(images[idx])}
               alt={product.name}
               loading="lazy"
               decoding="async"
@@ -385,7 +386,7 @@ function ProductCard({ product, onAdd, onBuy }) {
 
         <Link href={storeHref} className="mp-seller" title={`@${seller.username}`}>
           {seller.profileImage ? (
-            <img src={seller.profileImage} alt="" className="mp-seller-img" loading="lazy" />
+            <img src={optimizeImg(seller.profileImage, 80)} alt="" className="mp-seller-img" loading="lazy" />
           ) : (
             <span className="mp-seller-img mp-seller-fallback">
               {(seller.displayName || seller.username || "?").charAt(0).toUpperCase()}

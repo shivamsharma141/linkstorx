@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import Link from "next/link";
 
 import { formatMoney } from "@/app/config/storeFeatures";
@@ -12,7 +13,7 @@ export default function ProductCard({ product }) {
     <div className="ls-product-card">
       <Link href={href} className="ls-product-card-media">
         {product.images?.[0] ? (
-          <img src={product.images[0]} alt={product.name} />
+          <img src={optimizeImg(product.images[0])} alt={product.name} loading="lazy" decoding="async" />
         ) : (
           <div className="ls-product-card-placeholder" />
         )}

@@ -4,7 +4,6 @@
    Logo font: Chewy (chunky hand-drawn style)
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@500;600;700;800;900&display=swap');
 
 .navbar,
 .navbar *,
@@ -25,7 +24,7 @@
 /* ---------- shell (transparent, sirf pill dikhta hai) ---------- */
 
 .navbar {
-  font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-poppins), 'Segoe UI', system-ui, -apple-system, sans-serif;
   position: sticky;
   top: 0;
   left: 0;
@@ -76,7 +75,7 @@
 
 .nav-logo-text,
 .drawer-logo-text {
-  font-family: 'Chewy', 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-chewy), var(--font-poppins), system-ui, sans-serif;
   font-weight: 400; /* Chewy me sirf ek weight hai */
   color: #000;
   letter-spacing: 0.01em;
@@ -258,7 +257,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-poppins), 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: #ffffff;
   border-radius: 0 26px 26px 0;
   box-shadow: 24px 0 60px rgba(20, 20, 60, 0.18);

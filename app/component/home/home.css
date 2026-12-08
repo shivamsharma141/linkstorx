@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap");
 
 /* LinkStorX home — sab classes "lx-" se shuru hoti hain, purani home CSS se clash nahi hoga */
 
@@ -45,7 +44,7 @@
 .lx h1, .lx h2, .lx h3 {
   margin: 0;
   color: var(--navy);
-  font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  font-family: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
 .lx p { margin: 0; }
@@ -182,7 +181,7 @@
 .lx-h-pf-more { right: 10px; }
 
 .lx-h-pf-card { position: relative; z-index: 2; margin: -42px 12px 0; padding: 14px 12px; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px -12px rgba(30, 20, 60, 0.4); text-align: left; }
-.lx-h-pf-name { display: flex; align-items: center; gap: 6px; font-family: "Bricolage Grotesque", sans-serif; font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-transform: lowercase; color: #14141f; }
+.lx-h-pf-name { display: flex; align-items: center; gap: 6px; font-family: var(--font-bricolage), sans-serif; font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-transform: lowercase; color: #14141f; }
 .lx .lx-h-pf-name svg { width: 16px; height: 16px; }
 .lx-h-pf-tags { margin-top: 6px; font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em; color: #3b3d52; }
 .lx .lx-h-pf-card p { margin: 7px 0 0; font-size: 9.5px; line-height: 1.5; color: #55576c; }
@@ -218,7 +217,7 @@
 .lx-h-shop-row small { font-size: 10px; color: #6c6e82; }
 
 /* right: dashboard */
-.lx-h-or-h { font-family: "Bricolage Grotesque", sans-serif; font-size: 14px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #14141f; }
+.lx-h-or-h { font-family: var(--font-bricolage), sans-serif; font-size: 14px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #14141f; }
 .lx-h-or-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
 .lx-h-or-stats > div { padding: 9px 10px; border-radius: 12px; background: #f6f3ff; }
 .lx-h-or-stats small { display: block; font-size: 10px; font-weight: 700; color: #6c6e82; }
@@ -296,7 +295,7 @@
 /* dashboard mock (bada) */
 .lx-dash { display: grid; grid-template-columns: 168px minmax(0, 1fr); width: 100%; max-width: 680px; border-radius: 18px; background: #f7f7fb; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 50px 80px -44px rgba(10, 26, 63, 0.4); }
 .lx-dash-side { display: flex; flex-direction: column; gap: 3px; padding: 18px 10px; background: #fff; border-right: 1px solid var(--line); }
-.lx-dash-logo { padding: 2px 10px 18px; font: 800 18px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; color: var(--navy); }
+.lx-dash-logo { padding: 2px 10px 18px; font: 800 18px/1 var(--font-bricolage), sans-serif; letter-spacing: -0.03em; color: var(--navy); }
 .lx-dash-logo span { color: var(--blue); }
 .lx-dash-side > span { display: flex; align-items: center; gap: 10px; padding: 10px 11px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .lx-dash-side > span.on { background: var(--tint); color: var(--blue-d); }
@@ -306,7 +305,7 @@
 .lx-dash-plan small { font-size: 11px; opacity: 0.85; }
 
 .lx-dash-main { display: flex; flex-direction: column; gap: 14px; padding: 18px; min-width: 0; }
-.lx-dash-top h4 { margin: 0; font: 800 18px/1.2 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; color: var(--navy); }
+.lx-dash-top h4 { margin: 0; font: 800 18px/1.2 var(--font-bricolage), sans-serif; letter-spacing: -0.02em; color: var(--navy); }
 .lx-dash-top small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
 .lx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .lx-stats > div { padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 26px -18px rgba(168, 85, 247, 0.28); min-width: 0; }
@@ -314,7 +313,7 @@
 .lx-stats b { display: block; margin-top: 4px; font-size: 22px; color: var(--navy); }
 
 .lx-dash-card { padding: 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 16px 30px -20px rgba(168, 85, 247, 0.28); }
-.lx-dash-card h4 { margin: 0; font: 800 15px/1.2 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; color: var(--navy); }
+.lx-dash-card h4 { margin: 0; font: 800 15px/1.2 var(--font-bricolage), sans-serif; letter-spacing: -0.02em; color: var(--navy); }
 .lx-otabs { display: flex; gap: 12px; margin: 12px 0; overflow: hidden; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--muted); }
 .lx-otabs b { padding: 5px 12px; border-radius: 999px; background: var(--grad); color: #fff; }
 .lx-otabs span { padding: 5px 0; }
@@ -489,7 +488,7 @@
 /* ================= FOOTER ================= */
 .lx-footer { position: relative; z-index: 1; background: #ffffff; color: #13203f; padding: 60px 0 24px; box-shadow: 0 -30px 60px -40px rgba(168, 85, 247, 0.25); }
 .lx-foot-top { display: flex; flex-direction: column; gap: 40px; }
-.lx-foot-logo { font: 800 26px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; color: #0a1a3f; }
+.lx-foot-logo { font: 800 26px/1 var(--font-bricolage), sans-serif; letter-spacing: -0.03em; color: #0a1a3f; }
 .lx-foot-logo span { background: linear-gradient(120deg, #2f6bff 0%, #f472b6 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 .lx-footer p { margin: 8px 0 0; color: #5d6b88; font-size: 14px; }
 .lx-foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }

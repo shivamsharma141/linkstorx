@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
@@ -413,7 +414,7 @@ export default function ProductsList({ initialProducts, sellerUsername }) {
     return (
       <div className="prod-thumb">
         {product.images?.[0] ? (
-          <img src={product.images[0]} alt="" />
+          <img src={optimizeImg(product.images[0], 240)} alt="" loading="lazy" decoding="async" />
         ) : (
           <IconImage className="prod-thumb-empty" />
         )}

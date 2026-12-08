@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -16,13 +17,6 @@ import { getTheme, buildThemeVars } from "@/app/lib/theme/profileThemes";
 /* Pehla letter capital: "premium hoodie" -> "Premium hoodie" */
 function capFirst(value) {
   return String(value ?? "").replace(/^(\s*)(\S)/, (m, space, ch) => space + ch.toUpperCase());
-}
-
-/* Cloudinary image ko chhota + modern format (webp/avif) mein mangwata hai */
-function optimizeImg(url, width = 600) {
-  if (typeof url !== "string" || !url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url;
-  if (/\/upload\/[^/]*(f_auto|q_auto|w_\d)/.test(url)) return url;
-  return url.replace("/upload/", `/upload/f_auto,q_auto,c_limit,w_${width}/`);
 }
 
 /* Mount hone ke baad true. Browser extensions (virtual try-on etc.) server HTML mein
@@ -663,7 +657,7 @@ export default function PublicStoreView({ store, previewMode = false, theme }) {
           </Link>
 
           {seller.profileImage ? (
-            <img src={seller.profileImage} alt={sellerName} className="ls-store-avatar" />
+            <img src={optimizeImg(seller.profileImage, 200)} decoding="async" alt={sellerName} className="ls-store-avatar" />
           ) : (
             <div className="ls-store-avatar ls-store-avatar-placeholder">
               {(sellerName || "?").charAt(0).toUpperCase()}

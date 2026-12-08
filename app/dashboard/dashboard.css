@@ -9,7 +9,6 @@
    nahi karte.
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@500;600;700;800;900&display=swap');
 
 .dash-layout,
 .dash-layout * {
@@ -37,7 +36,7 @@
 .dash-header,
 .dash-bottom,
 .dash-content > :not(.pe-wrapper):not(.prodedit-wrapper):not(.prod-wrapper) {
-  font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-poppins), 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: #14141f;
 }
 
@@ -81,7 +80,7 @@
 .dash-logo {
   display: inline-flex;
   align-items: baseline;
-  font-family: 'Chewy', 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-chewy), var(--font-poppins), system-ui, sans-serif;
   font-size: 28px;
   font-weight: 400;
   line-height: 1;

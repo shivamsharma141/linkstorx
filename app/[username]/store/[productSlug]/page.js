@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 
 import { getCurrentUser } from "@/app/lib/auth/auth";
@@ -11,6 +12,10 @@ import "../store.css";
 import "./product.css";
 
 export const dynamic = "force-dynamic";
+
+// metadata aur page same data use karte hain, DB sirf ek baar hit ho
+const loadProfile = cache(getPublicProfile);
+const loadProduct = cache(getPublicProduct);
 
 async function getViewerUserId() {
   try {
@@ -28,9 +33,9 @@ export async function generateMetadata({ params }) {
     const viewerUserId = await getViewerUserId();
 
     // Draft product ka metadata bahar leak nahi hona chahiye
-    await getPublicProfile(username, viewerUserId);
+    await loadProfile(username, viewerUserId);
 
-    const product = await getPublicProduct(username, productSlug);
+    const product = await loadProduct(username, productSlug);
 
     const title = `${product.name} | ${username} Store`;
 
@@ -52,20 +57,11 @@ export default async function PublicProductPage({ params }) {
 
   const viewerUserId = await getViewerUserId();
 
-  try {
-    // Page publish nahi hai => product bhi live nahi (owner ko preview milega)
-    await getPublicProfile(username, viewerUserId);
-  } catch (error) {
-    notFound();
-  }
-
-  let product;
-
-  try {
-    product = await getPublicProduct(username, productSlug);
-  } catch (error) {
-    notFound();
-  }
+  // Page publish nahi hai => product bhi live nahi (owner ko preview milega)
+  const [, product] = await Promise.all([
+    loadProfile(username, viewerUserId).catch(() => notFound()),
+    loadProduct(username, productSlug).catch(() => notFound()),
+  ]);
 
   return <PublicProductView product={product} username={username} />;
 }

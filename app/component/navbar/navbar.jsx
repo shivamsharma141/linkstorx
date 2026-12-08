@@ -22,7 +22,7 @@ function ArrowIcon() {
   );
 }
 
-// Text logo: "linkstorx" (chunky Chewy font, sab black, same size)
+// Text logo: "linkstorx" (sab black, same size)
 function LogoText({ className = 'nav-logo-text', xClassName = 'nav-logo-x' }) {
   return (
     <span className={className}>

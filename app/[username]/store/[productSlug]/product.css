@@ -156,7 +156,7 @@
 }
 
 .ls-product-name {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-playfair), Georgia, serif;
   font-size: 36px;
   font-weight: 700;
   line-height: 1.15;

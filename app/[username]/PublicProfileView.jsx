@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { FaInstagram, FaFacebook, FaYoutube, FaXTwitter, FaWhatsapp, FaLinkedin, FaTelegram } from "react-icons/fa6";
@@ -375,7 +376,7 @@ const ProductCard = memo(function ProductCard({ product, storeHref, onTrack, pri
         <Link href={view.href} style={MEDIA_LINK_STYLE} onClick={handleTrack} aria-label={view.name} tabIndex={-1}>
           {view.image ? (
             <img
-              src={view.image}
+              src={optimizeImg(view.image)}
               alt={view.name || "Product"}
               width="480"
               height="480"
@@ -480,7 +481,7 @@ const OfferCard = memo(function OfferCard({ offer, formOn, onTrack, onOpenForm }
     <>
       <span className="pub-offer-media">
         {offer.image ? (
-          <img src={offer.image} alt={offer.title} loading="lazy" suppressHydrationWarning />
+          <img src={optimizeImg(offer.image)} alt={offer.title} loading="lazy" suppressHydrationWarning />
         ) : (
           <span className="pub-offer-media-empty">
             <Ico name="gift" size={26} />
@@ -859,7 +860,7 @@ export default function PublicProfileView({ profile, storeProducts = [] }) {
 
             <div className="pub-cover">
               {profile.profileImage ? (
-                <img src={profile.profileImage} alt={name} fetchPriority="high" suppressHydrationWarning />
+                <img src={optimizeImg(profile.profileImage, 800)} alt={name} fetchPriority="high" suppressHydrationWarning />
               ) : (
                 <div className="pub-cover-placeholder" />
               )}

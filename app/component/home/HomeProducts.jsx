@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { formatMoney } from "@/app/config/storeFeatures";
@@ -34,9 +35,9 @@ function Card({ product }) {
       <Link href={href} className="lx-card-media" aria-label={product.name}>
         {image && !broken ? (
           <>
-            <img src={image} alt="" aria-hidden="true" className="lx-card-bg" />
+            <img src={optimizeImg(image)} alt="" aria-hidden="true" className="lx-card-bg" loading="lazy" decoding="async" />
             <img
-              src={image}
+              src={optimizeImg(image)}
               alt={product.name}
               loading="lazy"
               decoding="async"
@@ -66,7 +67,7 @@ function Card({ product }) {
 
         <Link href={storeHref} className="lx-card-seller">
           {seller.profileImage ? (
-            <img src={seller.profileImage} alt="" loading="lazy" />
+            <img src={optimizeImg(seller.profileImage, 80)} alt="" loading="lazy" decoding="async" />
           ) : (
             <span>{(seller.displayName || seller.username || "?").charAt(0).toUpperCase()}</span>
           )}

@@ -3,7 +3,6 @@
    Brand blue #2563eb. Live preview panel on the right.
    Breakpoints: 1400 / 1280 / 1100 (stack) / 760 (phone) / 520 / 400 / landscape
 ========================================================= */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap");
 
 .pe-wrapper {
   --brand: #2563eb;
@@ -33,14 +32,14 @@
   overflow-x: clip;
   align-items: start;
   color: var(--ink);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .pe-wrapper *, .pe-wrapper *::before, .pe-wrapper *::after { box-sizing: border-box; }
 .pe-wrapper button, .pe-wrapper input, .pe-wrapper select, .pe-wrapper textarea { font-family: inherit; }
 .pe-wrapper svg { flex-shrink: 0; }
 .pe-wrapper :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.pe-mono { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .02em; }
+.pe-mono { font-family: var(--font-jetbrains), ui-monospace, monospace; letter-spacing: .02em; }
 
 .pe-wrapper-desktop { grid-template-columns: minmax(0, 1fr) 640px; }
 
@@ -541,7 +540,7 @@
   padding: 11px 18px; border-radius: 12px;
   background: #111827; color: #fff; font-size: 13px; font-weight: 500;
   box-shadow: 0 16px 40px -10px rgba(17, 24, 39, .55);
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   animation: pe-toast-in .4s var(--ease);
 }
 .pe-toast svg { flex-shrink: 0; }
@@ -574,7 +573,7 @@
   max-height: 92vh; overflow-y: auto;
   box-shadow: 0 24px 60px -12px rgba(17, 24, 39, .35);
   color: var(--ink);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   animation: pe-modal-in .35s var(--ease);
 }
 @keyframes pe-modal-in { from { opacity: 0; transform: translateY(14px) scale(.95); } }

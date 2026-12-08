@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap');
 
 .mo-page {
   --mo-blue: #0a5cff;
@@ -11,7 +10,7 @@
   --mo-border: #e3e9f4;
   --mo-gray: #d5dcea;
 
-  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-poppins), system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-weight: 500;
   background: var(--mo-bg);
   color: var(--mo-text);

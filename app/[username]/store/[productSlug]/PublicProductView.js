@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
@@ -165,7 +166,8 @@ export default function PublicProductView({ product, username }) {
           <div className="ls-product-gallery-main">
             {images.length > 0 ? (
               <img
-                src={images[activeImage]}
+                src={optimizeImg(images[activeImage], 1000)}
+                fetchPriority="high"
                 alt={product.name}
                 className="ls-product-image"
               />
@@ -196,7 +198,7 @@ export default function PublicProductView({ product, username }) {
                   aria-label={`Show image ${index + 1} of ${images.length}`}
                   aria-current={index === activeImage ? "true" : undefined}
                 >
-                  <img src={img} alt="" />
+                  <img src={optimizeImg(img, 160)} alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

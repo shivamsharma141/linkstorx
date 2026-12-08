@@ -60,7 +60,7 @@ export default function Loading() {
         /* logo */
         .lsx-logo {
           margin: 4px 0 0;
-          font-family: "Chewy", system-ui, sans-serif;
+          font-family: var(--font-chewy), system-ui, sans-serif;
           font-size: 30px;
           line-height: 1;
           letter-spacing: 0.5px;

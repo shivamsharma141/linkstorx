@@ -5,7 +5,7 @@
 .sub-page {
   max-width: 1180px;
   margin: 0 auto;
-  font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-poppins), 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 .sub-page h1,

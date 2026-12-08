@@ -25,23 +25,15 @@ export default async function PublicProfilePage({ params }) {
 
   const viewerUserId = await getViewerUserId();
 
-  let profile;
-
-  try {
+  // Dono queries ek saath (pehle ek ke baad ek chalti thi)
+  const [profile, storeProducts] = await Promise.all([
     // Draft hai toh sirf owner dekh sakta hai, baaki sabko 404
-    profile = await getPublicProfile(username, viewerUserId);
-  } catch (error) {
-    notFound();
-  }
-
-  let storeProducts = [];
-
-  try {
-    const store = await getPublicStore(username);
-    storeProducts = store.products || [];
-  } catch (error) {
-    // Seller has no store / no products yet — Shop tab will show the empty state.
-  }
+    getPublicProfile(username, viewerUserId).catch(() => notFound()),
+    // Store / products na ho to Shop tab empty state dikhata hai
+    getPublicStore(username)
+      .then((store) => store.products || [])
+      .catch(() => []),
+  ]);
 
   return <PublicProfileView profile={profile} storeProducts={storeProducts} />;
 }

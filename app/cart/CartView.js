@@ -1,5 +1,6 @@
 "use client";
 
+import { optimizeImg } from "@/app/lib/upload/imageUrl";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -664,7 +665,7 @@ export default function CartView() {
                     <li key={lineKey} className="ck-item">
                       <div className="ck-item-media">
                         {item.image ? (
-                          <img src={item.image} alt={item.name} />
+                          <img src={optimizeImg(item.image, 240)} alt={item.name} loading="lazy" decoding="async" />
                         ) : (
                           <Icon name="image" size={28} />
                         )}
@@ -856,7 +857,7 @@ export default function CartView() {
               <span className="ck-eyebrow">Sold by</span>
               <div className="ck-seller-row">
                 {sellerImage ? (
-                  <img src={sellerImage} alt="" className="ck-avatar" />
+                  <img src={optimizeImg(sellerImage, 80)} loading="lazy" alt="" className="ck-avatar" />
                 ) : (
                   <span className="ck-avatar ck-avatar-fallback">
                     {sellerName.charAt(0).toUpperCase()}

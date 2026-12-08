@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect, notFound } from "next/navigation";
 import { NextResponse } from "next/server";
@@ -27,7 +28,8 @@ export function isAdminAccount(user) {
   return Boolean(user) && isAdminEmail(user.email);
 }
 
-export async function getCurrentUser() {
+// cache(): ek request mein layout + page + metadata ke liye DB query sirf ek baar
+export const getCurrentUser = cache(async function getCurrentUser() {
   const cookieStore = await cookies();
   const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
 
@@ -46,7 +48,7 @@ export async function getCurrentUser() {
     email: user.email,
     isAdmin: isAdminAccount(user),
   };
-}
+});
 
 export async function requireAuth() {
   const user = await getCurrentUser();

@@ -106,7 +106,7 @@ const ACTIVE_NAV_SCRIPT = `
 })();
 `;
 
-// Text logo: "linkstorx" (Chewy font, sab black, navbar jaisa)
+// Text logo: "linkstorx" (sab black, navbar jaisa)
 function Logo({ className = '' }) {
   return (
     <Link href="/" className={`dash-logo ${className}`} aria-label="linkstorx home">

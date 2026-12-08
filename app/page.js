@@ -22,9 +22,9 @@ const myStoreRoute = (username) => `/${username}/store`;
 /* ---------- IMAGES ----------
    A                             */
 const IMAGES = {
-  profile: "herophoto1.webp",
-  productA: "heroimage.webp",
-  productB: "heroimage2.webp",
+  profile: "/herophoto1.webp",
+  productA: "/heroimage.webp",
+  productB: "/heroimage2.webp",
 };
 
 const OWNER = "shivam sharma";
@@ -183,7 +183,7 @@ function Social({ kind, uid = "a" }) {
 
 /* Image slot: src ho to photo, warna gradient placeholder */
 function Pic({ src, tone }) {
-  return <span className={`lx-img lx-img-${tone}`}>{src ? <img src={src} alt="" /> : null}</span>;
+  return <span className={`lx-img lx-img-${tone}`}>{src ? <img src={src} alt="" loading="lazy" decoding="async" /> : null}</span>;
 }
 
 export default async function Home() {
@@ -296,7 +296,7 @@ export default async function Home() {
               {/* center: real profile page */}
               <div className="lx-h-card lx-h-card-c">
                 <div className="lx-h-pf-photo">
-                  {IMAGES.profile ? <img src={IMAGES.profile} alt="" /> : <Icon d={P.user} />}
+                  {IMAGES.profile ? <img src={IMAGES.profile} alt="" fetchPriority="high" /> : <Icon d={P.user} />}
                   <span className="lx-h-pf-btn lx-h-pf-share"><Icon d={P.share} /></span>
                   <span className="lx-h-pf-btn lx-h-pf-more"><Icon d={P.dots} /></span>
                 </div>
